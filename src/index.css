@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 30% 4%;
+    --foreground: 240 10% 80%;
+    --card: 240 30% 9%;
+    --card-foreground: 240 10% 80%;
+    --popover: 240 30% 9%;
+    --popover-foreground: 240 10% 80%;
+    --primary: 340 30% 71%;
+    --primary-foreground: 240 30% 4%;
+    --secondary: 240 20% 16%;
+    --secondary-foreground: 240 10% 75%;
+    --muted: 240 20% 16%;
+    --muted-foreground: 240 10% 55%;
+    --accent: 270 40% 75%;
+    --accent-foreground: 240 30% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 20% 22%;
+    --input: 240 20% 22%;
+    --ring: 340 30% 71%;
+    --radius: 0.75rem;
+    --sidebar-background: 240 30% 6%;
+    --sidebar-foreground: 240 10% 80%;
+    --sidebar-primary: 340 30% 71%;
+    --sidebar-primary-foreground: 240 30% 4%;
+    --sidebar-accent: 240 20% 16%;
+    --sidebar-accent-foreground: 240 10% 80%;
+    --sidebar-border: 240 20% 22%;
+    --sidebar-ring: 340 30% 71%;
+
+    /* Custom tokens */
+    --sad-bg: #0a0a0f;
+    --sad-card: #1a1a2e;
+    --sad-heading: #c9a0a0;
+    --sad-body: #888899;
+    --sad-divider: #333355;
+    --sad-btn-bg: #1e1e3a;
+    --sad-btn-border: #444466;
+    --sad-btn-text: #aaaacc;
+
+    --font-serif: 'Playfair Display', serif;
+    --font-playful: 'Fredoka One', 'Pacifico', cursive;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-serif);
+  }
+}
+
+/* Candle flicker */
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+  25% { transform: scaleY(1.1) scaleX(0.9); opacity: 0.85; }
+  50% { transform: scaleY(0.95) scaleX(1.05); opacity: 0.95; }
+  75% { transform: scaleY(1.05) scaleX(0.95); opacity: 0.9; }
+}
+
+/* Nervous shake */
+@keyframes nervous-shake {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-3px); }
+  20% { transform: translateX(3px); }
+  30% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  50% { transform: translateX(-1px); }
+  60% { transform: translateX(1px); }
+  70% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+  90% { transform: translateX(0); }
+}
+
+/* Fog pulse */
+@keyframes fog-pulse {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.1); }
+}
+
+/* Rain fall */
+@keyframes rain-fall {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Gradient cycle for page 2 */
+@keyframes gradient-cycle {
+  0% { background-color: #ffb6c1; }
+  25% { background-color: #ff85a1; }
+  50% { background-color: #d4aaff; }
+  75% { background-color: #ffd5b8; }
+  100% { background-color: #ffb6c1; }
+}
+
+/* Rainbow shimmer */
+@keyframes rainbow-shimmer {
+  0% { color: #fff; }
+  20% { color: #ffb6c1; }
+  40% { color: #ffd700; }
+  60% { color: #d4aaff; }
+  80% { color: #ff85a1; }
+  100% { color: #fff; }
+}
+
+/* Heartbeat */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+}
+
+/* Glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.8; text-shadow: 0 0 20px rgba(255,182,193,0.3); }
+  50% { opacity: 1; text-shadow: 0 0 40px rgba(255,182,193,0.6); }
+}
+
+/* Bubble pop in/out */
+@keyframes bubble-pop {
+  0% { transform: scale(0); opacity: 0; }
+  15% { transform: scale(1.1); opacity: 0.9; }
+  25% { transform: scale(1); opacity: 0.85; }
+  75% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+
+/* Confetti fall */
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
